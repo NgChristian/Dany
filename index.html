@@ -467,131 +467,148 @@ const CX_TYPES=['Volley','Hyrox / Course','Cardio Zone 2']; /* remplacés par le
 const SPM={'Upper':'Muscu','Lower':'Muscu','Push':'Muscu','Pull':'Muscu','Volley':'Volley','Hyrox / Course':'Course','Cardio Zone 2':'Cardio','Streetworkout':'Streetworkout'},TT=Object.keys(SPM),DISC=['Muscu','Volley','Course','Cardio','Streetworkout'];
 const PEC=['RAS','Vigilance','Gêne'];
 /* Bibliothèque d’exercices : nom|équipement|mode (c = charge, l = PDC & lesté, t = temps), groupés par muscle */
-const MUS=['Pectoraux','Dos','Épaules','Bras','Jambes','Abdos / Core','Hyrox / Cardio'];
+const MUS=['Pectoraux','Dos','Épaules','Bras','Avant-bras','Jambes','Abdos / Core','Hyrox / Fonctionnel'];
 const EQ={pdc:'PDC & lesté',bar:'Barre libre',hal:'Haltères',pou:'Poulie / câble',smi:'Smith Machine',ham:'Hammer Strength',tec:'Technogym',aut:'Hyrox / autre'};
-const MODEL={c:'charge',l:'lest',t:'temps'},MODEN={charge:'Charge',lest:'PDC & lesté',temps:'Temps'};
+const MODEL={c:'charge',l:'lest',t:'temps',d:'dist'},MODEN={charge:'Charge',lest:'PDC & lesté',temps:'Temps',dist:'Charge × distance'};
 const EXO_SRC=`# Pectoraux
-Chest Press Hammer Strength (plat)|ham|c
-Chest Press Hammer Strength (incliné)|ham|c
-Chest Press Hammer Strength (décliné)|ham|c
-Développé couché haltères|hal|c
-Développé incliné haltères|hal|c
-Développé décliné haltères|hal|c
-Développé couché barre|bar|c
-Développé incliné barre|bar|c
-Développé couché Smith Machine|smi|c
-Développé incliné Smith Machine|smi|c
-Chest Press Technogym|tec|c
-Pec Deck / Butterfly Technogym|tec|c
-Écarté couché haltères|hal|c
-Vis-à-vis poulie haute|pou|c
-Vis-à-vis poulie milieu|pou|c
-Vis-à-vis poulie basse|pou|c
-Dips|pdc|l
-Pompes|pdc|l
-Pompes déclinées|pdc|l
+Chest Press Hammer Strength (plat)|ham|c|Pectoraux|Triceps,Épaules
+Chest Press Hammer Strength (incliné)|ham|c|Pectoraux|Triceps,Épaules
+Chest Press Hammer Strength (décliné)|ham|c|Pectoraux|Triceps,Épaules
+Développé couché haltères|hal|c|Pectoraux|Triceps,Épaules
+Développé incliné haltères|hal|c|Pectoraux|Triceps,Épaules
+Développé décliné haltères|hal|c|Pectoraux|Triceps,Épaules
+Développé couché barre|bar|c|Pectoraux|Triceps,Épaules
+Développé incliné barre|bar|c|Pectoraux|Triceps,Épaules
+Développé couché Smith Machine|smi|c|Pectoraux|Triceps,Épaules
+Développé incliné Smith Machine|smi|c|Pectoraux|Triceps,Épaules||smith 30° incline
+Chest Press Technogym|tec|c|Pectoraux|Triceps,Épaules
+Pec Deck / Butterfly Technogym|tec|c|Pectoraux|||pec deck
+Écarté couché haltères|hal|c|Pectoraux
+Vis-à-vis poulie haute|pou|c|Pectoraux
+Vis-à-vis poulie milieu|pou|c|Pectoraux
+Vis-à-vis poulie basse|pou|c|Pectoraux
+Dips|pdc|l|Pectoraux|Triceps,Épaules||dips pdc lestés
+Pompes|pdc|l|Pectoraux|Triceps,Épaules
+Pompes déclinées|pdc|l|Pectoraux|Triceps,Épaules
 # Dos
-Tractions pronation|pdc|l
-Tractions supination|pdc|l
-Tractions prise neutre|pdc|l
-Rowing T-Bar support|bar|c
-Kelso Shrugs|hal|c
-Shrugs barre|bar|c
-Tirage vertical poulie haute (prise large)|pou|c
-Tirage vertical poulie haute (prise serrée)|pou|c
-Tirage vertical unilatéral|pou|c
-Tirage horizontal poulie basse|pou|c
-Pull-over poulie|pou|c
-Face Pull|pou|c
-Iso-Lateral Row Hammer Strength|ham|c
-Iso-Lateral High Row Hammer Strength|ham|c
-Iso-Lateral Low Row Hammer Strength|ham|c
-Iso-Lateral Front Lat Pulldown Hammer Strength|ham|c
-Low Row Technogym|tec|c
-Lat Machine Technogym|tec|c
-Rowing barre|bar|c
-Rowing haltère unilatéral|hal|c
-Rack Pull|bar|c
-Hyperextensions lombaires|pdc|l
+Tractions pronation|pdc|l|Dos|Biceps,Avant-bras||pull-up lestées
+Tractions supination|pdc|l|Dos|Biceps,Avant-bras||chin-up
+Tractions prise neutre|pdc|l|Dos|Biceps,Avant-bras
+Rowing T-Bar support|bar|c|Dos|Biceps,Avant-bras
+Kelso Shrugs|hal|c|Dos
+Shrugs barre|bar|c|Dos
+Tirage vertical poulie haute (prise large)|pou|c|Dos|Biceps,Avant-bras
+Tirage vertical poulie haute (prise serrée)|pou|c|Dos|Biceps,Avant-bras||prise neutre triangle
+Tirage vertical unilatéral|pou|c|Dos|Biceps,Avant-bras
+Tirage horizontal poulie basse|pou|c|Dos|Biceps,Avant-bras||low row unilatéral
+Pull-over poulie|pou|c|Dos|||pullover corde
+Face Pull|pou|c|Épaules|Dos||face pulls
+Iso-Lateral Row Hammer Strength|ham|c|Dos|Biceps,Avant-bras
+Iso-Lateral High Row Hammer Strength|ham|c|Dos|Biceps,Avant-bras
+Iso-Lateral Low Row Hammer Strength|ham|c|Dos|Biceps,Avant-bras
+Iso-Lateral Front Lat Pulldown Hammer Strength|ham|c|Dos|Biceps,Avant-bras
+Low Row Technogym|tec|c|Dos|Biceps,Avant-bras||low row
+Lat Machine Technogym|tec|c|Dos|Biceps,Avant-bras
+Rowing barre|bar|c|Dos|Biceps,Avant-bras
+Rowing haltère unilatéral|hal|c|Dos|Biceps,Avant-bras
+Rack Pull|bar|c|Dos|Fessiers,Ischios,Avant-bras
+Hyperextensions lombaires|pdc|l|Dos|Fessiers
 # Épaules
-Hammer Strength Shoulder Press|ham|c
-Développé militaire barre|bar|c
-Développé militaire haltères|hal|c
-Développé militaire Smith Machine|smi|c
-Shoulder Press Technogym|tec|c
-Arnold press|hal|c
-Élévations latérales poulie|pou|c
-Élévations latérales haltères|hal|c
-Élévations latérales machine|tec|c
-Élévations frontales haltères|hal|c
-Oiseau poulie|pou|c
-Oiseau haltères|hal|c
-Oiseau Pec Deck inversé|tec|c
+Hammer Strength Shoulder Press|ham|c|Épaules|Triceps
+Développé militaire barre|bar|c|Épaules|Triceps
+Développé militaire haltères|hal|c|Épaules|Triceps
+Développé militaire Smith Machine|smi|c|Épaules|Triceps
+Shoulder Press Technogym|tec|c|Épaules|Triceps
+Arnold press|hal|c|Épaules|Triceps
+Élévations latérales poulie|pou|c|Épaules
+Élévations latérales haltères|hal|c|Épaules
+Élévations latérales machine|tec|c|Épaules
+Élévations frontales haltères|hal|c|Épaules
+Oiseau poulie|pou|c|Épaules
+Oiseau haltères|hal|c|Épaules
+Oiseau Pec Deck inversé|tec|c|Épaules
+Rotations externes poulie|pou|c|Épaules||x|coiffe rotateurs préhab
+Rotations externes élastique|aut|c|Épaules||x|coiffe rotateurs préhab
 # Bras
-Curl incliné haltères|hal|c
-Curl barre EZ|bar|c
-Curl marteau|hal|c
-Curl concentré|hal|c
-Curl poulie basse|pou|c
-Curl pupitre barre EZ|bar|c
-Curl pupitre machine Technogym|tec|c
-Triceps barre V poulie|pou|c
-Extensions triceps corde|pou|c
-Overhead triceps poulie|pou|c
-Barre au front|bar|c
-Extension triceps Technogym|tec|c
-Dips sur banc|pdc|l
-Dead Hang|pdc|t
-Farmer’s Walk|hal|c
+Curl incliné haltères|hal|c|Biceps
+Curl barre EZ|bar|c|Biceps
+Curl marteau|hal|c|Biceps|Avant-bras
+Curl concentré|hal|c|Biceps
+Curl poulie basse|pou|c|Biceps
+Curl pupitre barre EZ|bar|c|Biceps|||larry scott
+Curl pupitre machine Technogym|tec|c|Biceps
+Triceps barre V poulie|pou|c|Triceps
+Extensions triceps corde|pou|c|Triceps|||triceps corde poulie
+Overhead triceps poulie|pou|c|Triceps|||extension overhead corde
+Barre au front|bar|c|Triceps
+Extension triceps Technogym|tec|c|Triceps
+Dips sur banc|pdc|l|Triceps
+Zottman Curl|hal|c|Biceps|Avant-bras
+Extension triceps overhead haltère|hal|c|Triceps
+Extension triceps overhead barre EZ|bar|c|Triceps
+# Avant-bras
+Dead Hang|pdc|t|Avant-bras|Dos||suspension barre
+Farmer’s Walk|hal|d|Avant-bras|Abdos / Core,Dos||farmer carry farmers
+Wrist Curls poulie basse|pou|c|Avant-bras
+Wrist Curls haltères / barre|hal|c|Avant-bras
+Reverse Wrist Curls|hal|c|Avant-bras
+Reverse Curls poulie (barre EZ / droite)|pou|c|Avant-bras|Biceps
+Reverse Curls haltères / barre EZ|hal|c|Avant-bras|Biceps
+Wrist Roller (bobine)|aut|c|Avant-bras|||andrieu
+Hand gripper (pince)|aut|c|Avant-bras
+Pinch grip disques|aut|t|Avant-bras
 # Jambes
-Squat barre|bar|c
-Front squat|bar|c
-Squat Smith Machine|smi|c
-Goblet squat|hal|c
-Hack Squat|ham|c
-Pendulum Squat|ham|c
-Presse à cuisses 45° Hammer Strength|ham|c
-Presse à cuisses 45° Technogym|tec|c
-Presse à cuisses horizontale Technogym|tec|c
-Presse à cuisses horizontale Hammer Strength|ham|c
-Fentes bulgares|hal|c
-Fentes marchées|hal|c
-Step-up|hal|c
-Soulevé de terre roumain (barre)|bar|c
-Soulevé de terre roumain (haltères)|hal|c
-Soulevé de terre classique|bar|c
-Hip Thrust barre|bar|c
-Hip Thrust machine|ham|c
-Leg Extension Technogym|tec|c
-Leg Curl assis Technogym|tec|c
-Leg Curl allongé Technogym|tec|c
-Adducteurs machine|tec|c
-Abducteurs machine|tec|c
-Mollets debout|tec|c
-Mollets assis|ham|c
-Mollets à la presse|tec|c
+Squat barre|bar|c|Quadriceps|Fessiers
+Front squat|bar|c|Quadriceps|Fessiers
+Squat Smith Machine|smi|c|Quadriceps|Fessiers
+Goblet squat|hal|c|Quadriceps|Fessiers
+Hack Squat|ham|c|Quadriceps|Fessiers
+Pendulum Squat|ham|c|Quadriceps|Fessiers
+Presse à cuisses 45° Hammer Strength|ham|c|Quadriceps|Fessiers
+Presse à cuisses 45° Technogym|tec|c|Quadriceps|Fessiers
+Presse à cuisses horizontale Technogym|tec|c|Quadriceps|Fessiers
+Presse à cuisses horizontale Hammer Strength|ham|c|Quadriceps|Fessiers||presse horizontale hammer
+Fentes bulgares|hal|c|Quadriceps|Fessiers
+Fentes marchées|hal|c|Quadriceps|Fessiers
+Step-up|hal|c|Quadriceps|Fessiers
+Soulevé de terre roumain (barre)|bar|c|Ischios|Fessiers
+Soulevé de terre roumain (haltères)|hal|c|Ischios|Fessiers
+Soulevé de terre classique|bar|c|Ischios|Fessiers,Dos,Avant-bras
+Hip Thrust barre|bar|c|Fessiers|Ischios||hip thrust
+Hip Thrust machine|ham|c|Fessiers|Ischios
+Leg Extension Technogym|tec|c|Quadriceps
+Leg Curl assis Technogym|tec|c|Ischios
+Leg Curl allongé Technogym|tec|c|Ischios
+Adducteurs machine|tec|c|Adducteurs
+Abducteurs machine|tec|c|Fessiers
+Mollets debout|tec|c|Mollets|||mollets jambes tendues calf
+Mollets assis|ham|c|Mollets
+Mollets à la presse|tec|c|Mollets|||mollets jambes tendues calf
+Chaise isométrique / Spanish Squat|pdc|t|Quadriceps||x|wall sit tendon rotulien
 # Abdos / Core
-Cable Crunch|pou|c
-Pallof Press|pou|c
-L-Sit|pdc|t
-Relevé de jambes suspendu|pdc|l
-Planche / gainage|pdc|t
-Gainage latéral|pdc|t
-Hollow hold|pdc|t
-Roue abdominale|pdc|l
-# Hyrox / Cardio
-Sled Push|aut|c
-Sled Pull|aut|c
-Wall Balls|aut|c
-Burpee Broad Jumps|pdc|l
-Sandbag Lunges|aut|c
-Kettlebell swing|aut|c
-SkiErg|aut|t
-Rameur|aut|t
-Assault bike|aut|t
-Course (run Hyrox)|aut|t
+Cable Crunch|pou|c|Abdos / Core|||crunch poulie haute
+Pallof Press|pou|c|Abdos / Core|||anti-rotation
+L-Sit|pdc|t|Abdos / Core
+Relevé de jambes suspendu|pdc|l|Abdos / Core|||hanging leg raise
+Planche / gainage|pdc|t|Abdos / Core|||gainage planche plank
+Gainage latéral|pdc|t|Abdos / Core
+Hollow hold|pdc|t|Abdos / Core
+Roue abdominale|pdc|l|Abdos / Core|||ab wheel
+Cable Woodchoppers|pou|c|Abdos / Core
+# Hyrox / Fonctionnel
+Sled Push|aut|d|Quadriceps|Fessiers
+Sled Pull|aut|d|Dos|Biceps,Avant-bras
+Wall Balls|aut|c|Quadriceps|Épaules
+Burpee Broad Jumps|pdc|d|||x
+Sandbag Lunges|aut|d|Quadriceps|Fessiers
+Kettlebell swing|aut|c|Fessiers|Ischios
+SkiErg|aut|t|||x
+Rameur|aut|t|||x|rowerg
+Assault bike|aut|t|||x
+Course (run Hyrox)|aut|t|||x
+Sac de frappe (boxe)|aut|t|||x|boxe punching ball
 `;
-const EXO=(()=>{let m='';const out=[];EXO_SRC.trim().split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]=='#'){m=l.slice(1).trim();return}const a=l.split('|');out.push({n:a[0],m,e:a[1],mode:MODEL[a[2]]})});return out})();
+const EXO=(()=>{let m='';const out=[];EXO_SRC.trim().split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]=='#'){m=l.slice(1).trim();return}const a=l.split('|');out.push({n:a[0],m,e:a[1],mode:MODEL[a[2]],p:a[3]||'',s:a[4]?a[4].split(','):[],x:a[5]=='x'?1:0,kw:a[6]||''})});return out})();
 /* anciens noms → noms de la bibliothèque (garde l’historique de progression) */
 const EX_ALIAS={'Tractions lestées':'Tractions pronation','Chest Press Hammer':'Chest Press Hammer Strength (plat)','Dips PDC':'Dips','Dips lestés':'Dips','Développé incliné Smith':'Développé incliné Smith Machine','Triceps barre V':'Triceps barre V poulie','Curl incliné':'Curl incliné haltères','Dead Hang (s)':'Dead Hang','Squat':'Squat barre','Presse à cuisses':'Presse à cuisses 45° Hammer Strength','Soulevé de terre roumain (RDL)':'Soulevé de terre roumain (barre)','Leg Curl':'Leg Curl assis Technogym','Leg Extension':'Leg Extension Technogym','Mollets':'Mollets debout'};
 const FOOD_ALIAS={'Sauce soja':'Sauce soja salée','Edamame':'Edamame (écossés)','Riz gluant cuit':'Riz gluant (cuit)'};
@@ -1425,7 +1442,7 @@ function migrate(){
   S.foods.forEach(f=>{f.caf=+f.caf||0;f.l=+f.l||0;f.pc=+f.pc||0;f.hy=f.l?1:0;f.pu=+f.pu||0;if(f.pu)f.ul=f.ul||'unité'});
   S.sessions.forEach(z=>(z.ex||[]).forEach(e=>{if(EX_ALIAS[e.n])e.n=EX_ALIAS[e.n];migEx(e)}));
   /* exercices perso : anciens noms hors bibliothèque + exercices de séances inconnus */
-  S.xlib=S.xlib||[];const known=n=>EXO.some(x=>x.n==n)||S.xlib.some(x=>x.n==n);
+  S.xlib=S.xlib||[];S.xlib.forEach(x=>{if(x.m=='Hyrox / Cardio')x.m='Hyrox / Fonctionnel'});const known=n=>EXO.some(x=>x.n==n)||S.xlib.some(x=>x.n==n);
   (S.lib||[]).map(n=>EX_ALIAS[n]||n).forEach(n=>{if(!known(n))S.xlib.push({n,m:'Autre',e:'aut',mode:exMode(n)})});delete S.lib;
   S.sessions.forEach(z=>z.ex.forEach(e=>{if(!known(e.n))S.xlib.push({n:e.n,m:'Autre',e:'aut',mode:e.mode||exMode(e.n)})}));
 }
@@ -1627,11 +1644,13 @@ function choose(n){pick=n;addUnit=null;const q=$('#fq');if(q)q.value=n;$('#fres'
 
 /* ===== Training : modèle de données ===== */
 const fnum=v=>nf(v,2);
-function exInfo(n){return EXO.find(x=>x.n==n)||((S&&S.xlib)||[]).find(x=>x.n==n)}
-function exMode(n){const x=exInfo(n);if(x)return x.mode;return /traction|dips|pompe|burpee/i.test(n)?'lest':/dead hang|l-sit|gainage|planche|plank|hold|skierg|rameur|bike|course/i.test(n)?'temps':'charge'}
-const allEx=()=>[...EXO,...(S.xlib||[]).map(x=>({...x,own:1}))];
+/* clé de comparaison : sans accents, sans ponctuation, sans « s » final (singulier/pluriel) */
+const exKey=n=>norm(String(n).replace(/[’'\-]/g,' ')).split(/[^a-z0-9]+/).filter(Boolean).map(w=>w.length>3&&w.endsWith('s')?w.slice(0,-1):w).join(' ');
+function exInfo(n){const x=EXO.find(x=>x.n==n);if(x)return x;const o=((S&&S.xlib)||[]).find(x=>x.n==n),k=exKey(n),L=EXO.find(x=>exKey(x.n)==k);return o&&L?{...L,n:o.n,own:1}:o||L}
+function exMode(n){const x=exInfo(n);if(x)return x.mode;return /farmer|sled|carry|traîneau/i.test(n)?'dist':/traction|dips|pompe|burpee/i.test(n)?'lest':/dead hang|l-sit|gainage|planche|plank|hold|skierg|rameur|bike|course/i.test(n)?'temps':'charge'}
+const allEx=()=>{const own=(S.xlib||[]).map(x=>{const L=EXO.find(y=>exKey(y.n)==exKey(x.n));return L?{...L,n:x.n,mode:x.mode||L.mode,own:1}:{...x,own:1}}),ks=new Set(own.map(x=>exKey(x.n)));return[...EXO.filter(x=>!ks.has(exKey(x.n))),...own]};
 let pk={q:'',m:'',e:''};
-function pkList(){const t=norm(pk.q).split(/\s+/).filter(Boolean);return allEx().filter(x=>(!pk.m||x.m==pk.m)&&(!pk.e||x.e==pk.e)&&t.every(w=>norm(x.n+' '+x.m+' '+(EQ[x.e]||'')).includes(w)))}
+function pkList(){const t=norm(pk.q).split(/\s+/).filter(Boolean);return allEx().filter(x=>(!pk.m||x.m==pk.m)&&(!pk.e||x.e==pk.e)&&t.every(w=>norm(x.n+' '+x.m+' '+(EQ[x.e]||'')+' '+(x.kw||'')+' '+(x.p||'')).includes(w)))}
 function pkRender(){const box=$('#pkres');if(!box)return;const se=D.sid?sess(D.sid):null,have=se?se.ex.map(e=>e.n):[],L=pkList();
   $('#pkm').innerHTML=['',...MUS,...(S.xlib.some(x=>!MUS.includes(x.m))?['Autre']:[])].map(m=>`<button class="${pk.m==m?'on':''}" data-a="pkm" data-v="${esc(m)}">${m||'Tous'}</button>`).join('');
   if(!L.length){box.innerHTML=`<div class="empty">Aucun exercice trouvé.${pk.q.trim()?`<div class="row" style="justify-content:center;margin-top:12px"><select id="pkmode" aria-label="Mode de suivi">${Object.entries(MODEN).map(([k,v])=>`<option value="${k}" ${k==exMode(pk.q)?'selected':''}>${v}</option>`).join('')}</select><button class="btn sm" data-a="pknew">Créer « ${esc(pk.q.trim())} »</button></div>`:''}</div>`;return}
@@ -1645,21 +1664,22 @@ function openPicker(sid){D={sid};pk.q='';dlg.classList.add('wide');
   <div class="pklist" id="pkres"></div>
   <div class="dlg-actions"><button class="btn" data-a="cdlg">Terminé</button></div>`;dlg.showModal();pkRender();if(matchMedia('(min-width:761px)').matches)$('#pkq').focus()}
 dlg.addEventListener('close',()=>dlg.classList.remove('wide'));
-function blankSet(m){return m=='temps'?{t:0,l:0}:m=='lest'?{l:0,pdc:true,r:0}:{w:0,r:0}}
+function blankSet(m){return m=='dist'?{w:0,d:0}:m=='temps'?{t:0,l:0}:m=='lest'?{l:0,pdc:true,r:0}:{w:0,r:0}}
 function SX(n,mode,sets,note){return{n,mode,sets,note:note||''}}
 function migEx(e){if(e.sets)return;e.mode=exMode(e.n);e.sets=[];let lw=0;const num=v=>+String(v).replace(',','.').replace('+','');
   String(e.s||'').split(',').map(z=>z.trim()).filter(Boolean).forEach(tk=>{const m=tk.match(/^(\+?-?\d+(?:[.,]\d+)?)\s*(?:kg)?\s*[x×]\s*(\d+)/i);
     if(m){lw=num(m[1]);const r=+m[2];if(e.mode=='lest')e.sets.push({l:lw,pdc:!lw,r});else if(e.mode=='temps')e.sets.push({t:r,l:lw});else e.sets.push({w:lw,r})}
     else{const n=num(tk);if(isNaN(n))return;if(e.mode=='temps')e.sets.push({t:n,l:0});else if(e.mode=='lest')e.sets.push({l:lw,pdc:!lw,r:n});else e.sets.push({w:lw,r:n})}});
   if(!e.sets.length)e.sets.push(blankSet(e.mode));delete e.s;delete e.push}
-function convSet(st,m){const l=st.l??st.w??0;return m=='lest'?{l,pdc:!l,r:st.r||0}:m=='temps'?{t:st.t||0,l:st.l||0}:{w:st.w??st.l??0,r:st.r||0}}
+function convSet(st,m){const l=st.l??st.w??0;return m=='dist'?{w:st.w??st.l??0,d:st.d||0}:m=='lest'?{l,pdc:!l,r:st.r||0}:m=='temps'?{t:st.t||0,l:st.l||0}:{w:st.w??st.l??0,r:st.r||0}}
 function lbl(e,st){return e.mode=='lest'?(st.pdc||!st.l?'PDC':'+'+fnum(st.l)+' kg'):e.mode=='charge'?fnum(st.w)+' kg':''}
-function fmtList(e){if(e.mode=='temps')return e.sets.map(st=>fnum(st.t)+' s'+(st.l?' (+'+fnum(st.l)+' kg)':'')).join(', ');const g=[];e.sets.forEach(st=>{const b=lbl(e,st),L=g[g.length-1];if(L&&L[0]==b)L[1].push(st.r);else g.push([b,[st.r]])});return g.map(a=>a[0]+' × '+a[1].join(', ')).join(' · ')}
+function fmtList(e){if(e.mode=='dist')return e.sets.map(st=>(+st.w?fnum(st.w)+' kg × ':'')+fnum(st.d||0)+' m').join(', ');if(e.mode=='temps')return e.sets.map(st=>fnum(st.t)+' s'+(st.l?' (+'+fnum(st.l)+' kg)':'')).join(', ');const g=[];e.sets.forEach(st=>{const b=lbl(e,st),L=g[g.length-1];if(L&&L[0]==b)L[1].push(st.r);else g.push([b,[st.r]])});return g.map(a=>a[0]+' × '+a[1].join(', ')).join(' · ')}
 function exSum(e){if(!e.sets.length)return'';const X=e.sets,U=e.uni?2:1,US=e.uni?' (×2 côtés)':'';
   if(e.mode=='charge'){const v=U*sum(X.map(x=>(+x.w||0)*(+x.r||0))),R=U*sum(X.map(x=>+x.r||0)),b=X.reduce((a,x)=>(x.w>a.w||(x.w==a.w&&x.r>a.r))?x:a,X[0]);return`Volume <b>${nf(v)} kg</b>${US} · meilleure série <b>${fnum(b.w)} kg × ${b.r}</b>${e.uni?' / côté':''} · ${R} reps`}
   if(e.mode=='lest'){const R=U*sum(X.map(x=>+x.r||0)),w=x=>x.pdc?0:+x.l||0,b=X.reduce((a,x)=>(w(x)>w(a)||(w(x)==w(a)&&x.r>a.r))?x:a,X[0]);return`Total <b>${R} reps</b>${US} · meilleure série <b>${lbl(e,b)} × ${b.r}</b>${e.uni?' / côté':''}`}
+  if(e.mode=='dist'){const D=sum(X.map(x=>+x.d||0)),b=X.reduce((a,x)=>(+x.w||0)>(+a.w||0)||((+x.w||0)==(+a.w||0)&&(+x.d||0)>(+a.d||0))?x:a,X[0]);return`Total <b>${fnum(D)} m</b> · charge max <b>${fnum(+b.w||0)} kg × ${fnum(+b.d||0)} m</b>`}
   const T=sum(X.map(x=>+x.t||0)),b=X.reduce((a,x)=>x.t>a.t?x:a,X[0]);return`Total <b>${fnum(T)} s</b> · meilleure <b>${fnum(b.t)} s</b>`}
-function statEx(e){const X=e.sets,U=e.uni?2:1;if(e.mode=='charge')return{max:Math.max(0,...X.map(x=>+x.w||0)),vol:U*sum(X.map(x=>(+x.w||0)*(+x.r||0)))};if(e.mode=='lest')return{max:Math.max(0,...X.map(x=>x.pdc?0:+x.l||0)),vol:U*sum(X.map(x=>+x.r||0))};return{max:Math.max(0,...X.map(x=>+x.t||0)),vol:sum(X.map(x=>+x.t||0))}}
+function statEx(e){const X=e.sets,U=e.uni?2:1;if(e.mode=='dist')return{max:Math.max(0,...X.map(x=>+x.w||0)),vol:sum(X.map(x=>+x.d||0))};if(e.mode=='charge')return{max:Math.max(0,...X.map(x=>+x.w||0)),vol:U*sum(X.map(x=>(+x.w||0)*(+x.r||0)))};if(e.mode=='lest')return{max:Math.max(0,...X.map(x=>x.pdc?0:+x.l||0)),vol:U*sum(X.map(x=>+x.r||0))};return{max:Math.max(0,...X.map(x=>+x.t||0)),vol:sum(X.map(x=>+x.t||0))}}
 function lastPerf(se,e){const pv=[...S.sessions].filter(z=>z.date<se.date&&z.ex.some(x=>x.n==e.n)).sort((a,b)=>b.date.localeCompare(a.date))[0];if(!pv)return'';const pe=pv.ex.find(x=>x.n==e.n);return pe.sets.length?`Dernière fois (${dS(pv.date)}) : ${fmtList(pe)}`:''}
 /* tonnage, séries et reps sur une période */
 function gymStats(a,b){const r={sess:0,vol:0,sets:0,reps:0,pec:{RAS:0,Vigilance:0,'Gêne':0}};S.sessions.filter(z=>z.date>=a&&z.date<=b).forEach(z=>{r.sess++;r.pec[z.pec||'RAS']=(r.pec[z.pec||'RAS']||0)+1;z.ex.forEach(e=>{const U=e.uni?2:1;r.sets+=e.sets.length;e.sets.forEach(s=>{r.reps+=U*(+s.r||0);if(e.mode=='charge')r.vol+=U*(+s.w||0)*(+s.r||0);else if(e.mode=='lest')r.vol+=U*((bwAt(z.date)||0)+(s.pdc?0:+s.l||0))*(+s.r||0)})})});return r}
@@ -1697,7 +1717,7 @@ function progPanel(names,occs,cm){
   if(!last)return`<section class="panel">${head}<div class="empty">Pas encore de séance avec cet exercice.</div></section>`;
   const old=all.filter(a=>a.d<=add(last.d,-21)&&a.d>=add(last.d,-42)).sort((a,b)=>Math.abs(pd(a.d)-pd(add(last.d,-28)))-Math.abs(pd(b.d)-pd(add(last.d,-28))))[0],tr=old&&old.v?Math.round((last.v-old.v)/old.v*1000)/10:null;
   const rec=all.reduce((b,a)=>!b||a.v>b.v?a:b,null),p=all.slice(-8).map(a=>({x:dS(a.d),y:a.v,t:fmt(a.v)}));
-  const title={t:'Meilleure durée',b:'Reps max sur une série',l:'Force estimée (lesté)',c:'Force estimée'}[K];
+  const title={t:'Meilleure durée',b:'Reps max sur une série',l:'Force estimée (lesté)',c:'Force estimée',d:'Charge max'}[K];
   const tabs=both?`<div class="fchips" role="group" aria-label="Type de séance" style="margin:-4px 0 12px"><button class="${trk=='l'?'on':''}" data-a="ptrk" data-v="l">Lesté</button><button class="${trk=='b'?'on':''}" data-a="ptrk" data-v="b">Poids du corps</button></div>`:'';
   const info=K=='l'?`Force estimée = ce que tu pourrais soulever une fois (poids du corps + lest), calculé sur ta meilleure série avec ton poids actuel (${nf(bwNow(),1)} kg) : perdre du poids ne fait pas baisser la courbe. Comparée uniquement aux séances lestées.`
     :K=='b'?'Séances sans lest : on suit le maximum de reps sur une série, comparé uniquement aux séances au poids du corps.'
@@ -1705,17 +1725,17 @@ function progPanel(names,occs,cm){
   return`<section class="panel">${head}${tabs}
   <div class="kpis"><div><span>${K=='b'?'Reps max':title} · ${dS(last.d)}</span><b>${fmt(last.v)}</b></div><div><span>Record · ${dS(rec.d)}</span><b>${fmt(rec.v)}</b></div><div><span>Vs précédente${lt?(K=='l'?' lestée':' au PDC'):''}</span><b class="${prev?(last.v>prev.v?'up':last.v<prev.v?'down':''):''}">${ev}</b></div><div title="${old?'Comparé à la séance du '+dS(old.d):'Il faut une séance d’il y a 3 à 6 semaines'}"><span>Sur 4 semaines${old?' · '+dS(old.d):''}</span><b class="${tr>0?'up':tr<0?'down':''}">${tr==null?'–':(tr>0?'+':tr<0?'−':'±')+nf(Math.abs(tr),1)+' %'}</b></div></div>
   ${p.length>1?`<p class="mu sm" style="margin-top:14px">${title} par séance${all.length>8?' (8 dernières)':''}</p>${lineChart(p,K=='b'?C.mute:C.red)}`:`<p class="mu sm" style="margin-top:14px">Encore une séance${lt?(K=='l'?' lestée':' au poids du corps'):''} avec cet exercice pour voir ta courbe.</p>`}
-  ${K=='t'?'':`<p class="sm" style="margin-top:12px">Meilleure série dernière séance : <b>${last.best}</b>${K=='c'?` · charge max <b>${nf(last.max,1)} kg</b>`:''}</p>`}
-  <p class="sm" style="margin-top:4px">${K=='t'?'Durée totale':lt?'Reps totales':'Volume'} dernière séance : <b>${K=='c'?nf(Math.round(last.vol))+' kg':lt?nf(last.vol)+' reps':nf(last.vol)+' s'}</b>${prev&&prev.vol?` <span class="mu">(${dPct(last.vol,prev.vol)} vs séance d’avant)</span>`:''}</p>
+  ${K=='t'||K=='d'?'':`<p class="sm" style="margin-top:12px">Meilleure série dernière séance : <b>${last.best}</b>${K=='c'?` · charge max <b>${nf(last.max,1)} kg</b>`:''}</p>`}
+  <p class="sm" style="margin-top:4px">${K=='t'?'Durée totale':K=='d'?'Distance totale':lt?'Reps totales':'Volume'} dernière séance : <b>${K=='c'?nf(Math.round(last.vol))+' kg':K=='d'?nf(last.vol)+' m':lt?nf(last.vol)+' reps':nf(last.vol)+' s'}</b>${K=='d'?` · meilleure série <b>${last.best}</b>`:''}${prev&&prev.vol?` <span class="mu">(${dPct(last.vol,prev.vol)} vs séance d’avant)</span>`:''}</p>
   ${other?`<p class="sm" style="margin-top:4px">Dernière séance ${other.k=='l'?'lestée':'au poids du corps'} : <b>${other.best}</b> le ${dS(other.d)}</p>`:''}
   ${info?`<p class="mu xs" style="margin-top:6px">${info}</p>`:''}</section>`}
 /* meilleure série (celle qui donne la force estimée la plus haute) */
-function bestSet(e){if(e.mode=='temps'||!e.sets.length)return'';const P=exPerf(e),bw=bwNow();let b=null,bf=-1;
+function bestSet(e){if(!e.sets.length)return'';if(e.mode=='temps')return'';if(e.mode=='dist'){const b=e.sets.reduce((a,x)=>(+x.w||0)>(+a.w||0)?x:a,e.sets[0]);return`${fnum(+b.w||0)} kg × ${fnum(+b.d||0)} m`}const P=exPerf(e),bw=bwNow();let b=null,bf=-1;
   e.sets.forEach(s=>{const f=e.mode=='charge'?e1(+s.w||0,+s.r||0):P.k=='b'?+s.r||0:e1(bw+(s.pdc?0:+s.l||0),+s.r||0);if(f>bf){bf=f;b=s}});if(!b)return'';
   return e.mode=='charge'?`${nf(+b.w||0,1)} kg × ${+b.r||0}`:`${b.pdc||!+b.l?'PDC':'+'+nf(+b.l,1)+' kg'} × ${+b.r||0}`}
 /* Tonnage d’une semaine, exercice par exercice (exercices en durée à part) */
 function tonWeek(a){const b=add(a,6),m=new Map(),tm=[];S.sessions.filter(z=>z.date>=a&&z.date<=b).sort((x,y)=>x.date.localeCompare(y.date)).forEach(z=>z.ex.forEach(e=>{
-    if(!e.sets.length)return;if(e.mode=='temps'){tm.push(e.n);return}const U=e.uni?2:1,o=m.get(e.n)||{n:e.n,t:0,r:0,s:0};
+    if(!e.sets.length)return;if(e.mode=='temps'||e.mode=='dist'){tm.push(e.n);return}const U=e.uni?2:1,o=m.get(e.n)||{n:e.n,t:0,r:0,s:0};
     e.sets.forEach(s=>{const r=U*(+s.r||0);o.r+=r;o.s++;o.t+=e.mode=='charge'?U*(+s.w||0)*(+s.r||0):U*((bwAt(z.date)||0)+(s.pdc?0:+s.l||0))*(+s.r||0)});m.set(e.n,o)}));
   const rows=[...m.values()],T={t:sum(rows.map(o=>o.t)),r:sum(rows.map(o=>o.r)),s:sum(rows.map(o=>o.s))};return{rows,T,tm:[...new Set(tm)]}}
 /* ===== Comparaisons justes =====
@@ -1726,13 +1746,13 @@ const e1=(w,r)=>r>0&&w>0?w*(r==1?1:1+r/30):0;
    On ne compare jamais une séance lestée avec une séance au poids du corps. */
 const bwNow=()=>{const k=Object.keys(S.bw).sort();return k.length?+S.bw[k[k.length-1]]||0:0};
 const isLested=e=>e.sets.some(s=>!s.pdc&&+s.l>0);
-function exPerf(e){if(!e.sets.length)return null;if(e.mode=='temps')return{k:'t',v:Math.max(0,...e.sets.map(s=>+s.t||0))};
+function exPerf(e){if(!e.sets.length)return null;if(e.mode=='dist')return{k:'d',v:Math.max(0,...e.sets.map(s=>+s.w||0))};if(e.mode=='temps')return{k:'t',v:Math.max(0,...e.sets.map(s=>+s.t||0))};
   if(e.mode=='lest'){if(isLested(e)){const b=bwNow();return{k:'l',v:Math.max(0,...e.sets.map(s=>e1(b+(s.pdc?0:+s.l||0),+s.r||0)))}}return{k:'b',v:Math.max(0,...e.sets.map(s=>+s.r||0))}}
   return{k:'c',v:Math.max(0,...e.sets.map(s=>e1(+s.w||0,+s.r||0)))}}
-function exForce(e,d){if(e.mode=='temps')return 0;return Math.max(0,...e.sets.map(s=>e.mode=='charge'?e1(+s.w||0,+s.r||0):e1((bwAt(d)||0)+(s.pdc?0:+s.l||0),+s.r||0)))}
-function exTon(e,d){if(e.mode=='temps')return{t:0,r:0,s:0};const U=e.uni?2:1;let t=0,r=0;e.sets.forEach(s=>{r+=U*(+s.r||0);t+=e.mode=='charge'?U*(+s.w||0)*(+s.r||0):U*((bwAt(d)||0)+(s.pdc?0:+s.l||0))*(+s.r||0)});return{t,r,s:e.sets.length}}
+function exForce(e,d){if(e.mode=='temps'||e.mode=='dist')return 0;return Math.max(0,...e.sets.map(s=>e.mode=='charge'?e1(+s.w||0,+s.r||0):e1((bwAt(d)||0)+(s.pdc?0:+s.l||0),+s.r||0)))}
+function exTon(e,d){if(e.mode=='temps'||e.mode=='dist')return{t:0,r:0,s:0};const U=e.uni?2:1;let t=0,r=0;e.sets.forEach(s=>{r+=U*(+s.r||0);t+=e.mode=='charge'?U*(+s.w||0)*(+s.r||0):U*((bwAt(d)||0)+(s.pdc?0:+s.l||0))*(+s.r||0)});return{t,r,s:e.sets.length}}
 /* tonnage par exercice sur une liste de séances */
-const exMap=ss=>{const m=new Map();ss.forEach(z=>z.ex.forEach(e=>{if(e.mode=='temps'||!e.sets.length)return;const x=exTon(e,z.date),o=m.get(e.n)||{t:0,r:0,s:0};o.t+=x.t;o.r+=x.r;o.s+=x.s;m.set(e.n,o)}));return m};
+const exMap=ss=>{const m=new Map();ss.forEach(z=>z.ex.forEach(e=>{if(e.mode=='temps'||e.mode=='dist'||!e.sets.length)return;const x=exTon(e,z.date),o=m.get(e.n)||{t:0,r:0,s:0};o.t+=x.t;o.r+=x.r;o.s+=x.s;m.set(e.n,o)}));return m};
 /* écart « à exercices égaux » : seuls les exercices présents des deux côtés comptent */
 function likeFor(A,B){let a=0,b=0,n=0;A.forEach((o,k)=>{const q=B.get(k);if(q&&q.t&&o.t){a+=o.t;b+=q.t;n++}});return n?{a,b,n,p:Math.round((a-b)/b*100)}:null}
 /* force estimée max par exercice sur une liste de séances */
@@ -1745,9 +1765,12 @@ const pctTag=p=>`<span class="evo ${p>0?'up':p<0?'down':''}">${p>0?'+':p<0?'−'
 function isRecord(se,e){const P=exPerf(e);if(!P||!P.v||P.k=='t')return false;const prev=S.sessions.filter(z=>z.date<se.date||(z.date==se.date&&String(z.id)<String(se.id))).flatMap(z=>z.ex.filter(x=>x.n==e.n).map(exPerf)).filter(q=>q&&q.k==P.k).map(q=>q.v);return prev.length>0&&P.v>Math.max(...prev)+1e-9}
 /* ===== Séries par muscle (cible 10–16 séries / muscle / semaine, référentiel) =====
    Muscle principal déduit du groupe de la bibliothèque et du nom : 1 série ; muscles d’appoint : ½ série. Rien n’est stocké. */
-const MUSC=[['Pectoraux',1],['Dos',1],['Épaules',1],['Biceps',1],['Triceps',1],['Quadriceps',1],['Ischios',1],['Fessiers',1],['Mollets',1],['Abdos / Core',0],['Avant-bras',0],['Adducteurs',0]];
+const MUSC=[['Pectoraux',1],['Dos',1],['Épaules',1],['Biceps',1],['Triceps',1],['Avant-bras',1],['Quadriceps',1],['Ischios',1],['Fessiers',1],['Mollets',1],['Abdos / Core',0],['Adducteurs',0]];
 function exMuscles(n){const x=exInfo(n),g=x&&x.m,t=n.toLowerCase(),M={};const add=(m,v)=>M[m]=(M[m]||0)+v;
-  if(!g||g=='Hyrox / Cardio'||g=='Autre')return null;
+  /* bibliothèque : muscle principal = 1 série, secondaires = ½ ; préhab / cardio hors volume */
+  if(x&&x.p!==undefined&&!x.own||x&&x.p&&x.own){if(x.x||!x.p)return{};add(x.p,1);(x.s||[]).forEach(m=>add(m,.5));return M}
+  if(g=='Hyrox / Fonctionnel'||g=='Hyrox / Cardio')return{};if(g=='Avant-bras'){add('Avant-bras',1);return M}
+  if(!g||g=='Autre')return null;
   if(g=='Bras'){if(/poignet|wrist|inversé|reverse|dead hang|farmer|grip/.test(t))add('Avant-bras',1);else if(/curl/.test(t))add('Biceps',1);else add('Triceps',1)}
   else if(g=='Jambes'){if(/mollet|calf/.test(t))add('Mollets',1);else if(/adducteur/.test(t))add('Adducteurs',1);else if(/hip thrust|fessier|abducteur|kickback/.test(t)){add('Fessiers',1);if(/hip thrust/.test(t))add('Ischios',.5)}
     else if(/leg curl|roumain|soulevé de terre|good morning|nordic/.test(t)){add('Ischios',1);if(!/leg curl|nordic/.test(t))add('Fessiers',.5)}
@@ -1757,7 +1780,7 @@ function exMuscles(n){const x=exInfo(n),g=x&&x.m,t=n.toLowerCase(),M={};const ad
   else if(g=='Dos'){add('Dos',1);if(/traction|tirage|row|pulldown|lat /.test(t)&&!/shrug|face pull|pull-over/.test(t))add('Biceps',.5)}
   else add(g,1);
   return M}
-function musWeek(a){const b=add(a,6),R={},un=new Set();S.sessions.filter(z=>z.date>=a&&z.date<=b).forEach(z=>z.ex.forEach(e=>{if(!e.sets.length)return;const M=exMuscles(e.n);if(!M){if((exInfo(e.n)||{}).m!='Hyrox / Cardio')un.add(e.n);return}Object.entries(M).forEach(([m,v])=>R[m]=(R[m]||0)+v*e.sets.length)}));return{R,un:[...un]}}
+function musWeek(a){const b=add(a,6),R={},un=new Set();S.sessions.filter(z=>z.date>=a&&z.date<=b).forEach(z=>z.ex.forEach(e=>{if(!e.sets.length)return;const M=exMuscles(e.n);if(!M){un.add(e.n);return}Object.entries(M).forEach(([m,v])=>R[m]=(R[m]||0)+v*e.sets.length)}));return{R,un:[...un]}}
 function musPanel(){const cw=wkStart(TODAY);if(!tonW||tonW>cw)tonW=cw;const isCur=tonW==cw,{R,un}=musWeek(tonW),tot=sum(Object.values(R));
   const st=(v,tg)=>!tg?['','']:v>16?['red','au-dessus']:v>=10?['ok','dans la cible']:[isCur?'':'gold',isCur?'à compléter':'en dessous'];
   if(folded('mus')){const inT=MUSC.filter(([m,tg])=>tg&&(R[m]||0)>=10&&(R[m]||0)<=16).length,nT=MUSC.filter(([,tg])=>tg).length;
@@ -1770,7 +1793,7 @@ function musPanel(){const cw=wkStart(TODAY);if(!tonW||tonW>cw)tonW=cw;const isCu
   :`<div class="empty">Aucune série de muscu cette semaine${isCur?' pour l’instant':''}.</div>`}</section>`}
 
 /* Tonnage d’une séance (mêmes règles) */
-function tonSess(z){let t=0,r=0,n=0;z.ex.forEach(e=>{if(e.mode=='temps')return;const U=e.uni?2:1;e.sets.forEach(s=>{const q=U*(+s.r||0);r+=q;n++;t+=e.mode=='charge'?U*(+s.w||0)*(+s.r||0):U*((bwAt(z.date)||0)+(s.pdc?0:+s.l||0))*(+s.r||0)})});return{t,r,s:n}}
+function tonSess(z){let t=0,r=0,n=0;z.ex.forEach(e=>{if(e.mode=='temps'||e.mode=='dist')return;const U=e.uni?2:1;e.sets.forEach(s=>{const q=U*(+s.r||0);r+=q;n++;t+=e.mode=='charge'?U*(+s.w||0)*(+s.r||0):U*((bwAt(z.date)||0)+(s.pdc?0:+s.l||0))*(+s.r||0)})});return{t,r,s:n}}
 /* séance précédente du même type (Upper avec Upper…) */
 const prevSame=z=>[...S.sessions].filter(x=>x.type==z.type&&(x.date<z.date||(x.date==z.date&&String(x.id)<String(z.id)))).sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id))).find(x=>tonSess(x).r);
 /* même exercice, semaine d’avant */
@@ -1802,7 +1825,7 @@ function tonPanel(pec4){const cw=wkStart(TODAY);if(!tonW||tonW>cw)tonW=cw;const 
   <tr class="tot"><td>Total semaine</td><td class="r t1">${nf(Math.round(T.t))} kg</td>${tonMode=='sess'?`<td class="r t2">${T.s}</td><td class="r t2">${nf(T.r)}</td>`:`<td class="r t2">${nf(T.r)}</td><td class="r mu">–</td>`}<td class="r">${totCmp}</td></tr></tbody></table></div>
   <p class="mu xs" style="margin-top:8px">${tonMode=='sess'?'« Vs préc. » : comparaison avec la séance précédente du même type (Upper avec Upper…).':'« Vs sem. −1 » : comparaison avec le même exercice la semaine d’avant.'} <b>Force</b> = évolution moyenne de la force estimée sur les exercices faits des deux côtés : elle ne dépend ni du nombre de séries ni des exercices ajoutés ou retirés, et une séance lestée n’est jamais comparée à une séance au poids du corps. <b>Volume</b> = écart de tonnage brut. Total : semaine d’avant${per}.</p>`
   :`<div class="empty">Aucune série de muscu cette semaine${isCur?' pour l’instant':''}.</div>`}
-  ${W.tm.length?`<p class="mu xs" style="margin-top:6px">En durée, non comptés : ${W.tm.map(esc).join(', ')}.</p>`:''}
+  ${W.tm.length?`<p class="mu xs" style="margin-top:6px">En durée ou distance, non comptés : ${W.tm.map(esc).join(', ')}.</p>`:''}
   <p class="mu sm" style="margin-top:16px">Tonnage des 8 dernières semaines</p>${barChart(weeks,C.red)}
   <p class="mu xs" style="margin-top:4px">Tonnage = charge × reps ; pour les exercices au poids du corps : (poids du corps + lest) × reps.</p>
   <div class="row" style="margin-top:12px"><span class="mu sm">Pec droit, 4 dernières semaines :</span><span class="pill ok">RAS ${pec4.RAS||0}</span><span class="pill gold">Vigilance ${pec4.Vigilance||0}</span><span class="pill red">Gêne ${pec4['Gêne']||0}</span></div></section>`}
@@ -1868,7 +1891,7 @@ ${vCardio()}
     <div class="row sess-tools"><label class="row" style="gap:6px"><span class="mu sm">Pec droit</span><select data-sx="${se.id}|pec" aria-label="État du pec droit">${PEC.map(o=>`<option ${se.pec==o?'selected':''}>${o}</option>`).join('')}</select></label><span class="grow"></span><button class="btn ghost sm" data-a="srecap" data-id="${se.id}">${ICON.copy}Copier le récap</button><button class="btn ghost sm" data-a="dup" data-id="${se.id}" title="Crée la même séance à la date du jour">${ICON.dup}Dupliquer</button><button class="btn danger sm" data-a="delsess" data-id="${se.id}">Supprimer</button></div>
     <input data-sx="${se.id}|note" type="text" style="width:100%;margin-top:12px" placeholder="Note globale : ressenti, énergie, pec…" aria-label="Note de séance" value="${esc(se.note)}">
     <div class="exlist" style="margin-top:12px">${se.ex.map((e,i)=>{const lp=lastPerf(se,e);return`<div class="ex" data-sid="${se.id}" data-i="${i}"><div class="ex-h"><span class="grip" title="Glisser pour réordonner" aria-hidden="true">⋮⋮</span><b>${esc(e.n)}</b>${isRecord(se,e)?'<span class="pill gold" title="Meilleure force estimée sur cet exercice">Record</span>':''}<span class="ex-tools"><button class="btn quiet icon sm" data-a="exmv" data-id="${se.id}" data-i="${i}" data-n="-1" ${i==0?'disabled':''} aria-label="Monter ${esc(e.n)}">↑</button><button class="btn quiet icon sm" data-a="exmv" data-id="${se.id}" data-i="${i}" data-n="1" ${i==se.ex.length-1?'disabled':''} aria-label="Descendre ${esc(e.n)}">↓</button><button class="btn quiet sm" data-a="delex" data-id="${se.id}" data-i="${i}">Retirer</button></span></div>
-      <div class="row ex-opts"><select data-md="${se.id}|${i}" aria-label="Type d’exercice">${[['charge','Charge'],['lest','PDC & lesté'],['temps','Temps']].map(o=>`<option value="${o[0]}" ${e.mode==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><label class="uni"><input type="checkbox" data-a="uni" data-id="${se.id}" data-i="${i}" ${e.uni?'checked':''}> Unilatéral (par côté)</label></div>${lp?`<p class="mu xs" style="margin-top:6px">${lp}</p>`:''}
+      <div class="row ex-opts"><select data-md="${se.id}|${i}" aria-label="Type d’exercice">${Object.entries(MODEN).map(o=>`<option value="${o[0]}" ${e.mode==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><label class="uni"><input type="checkbox" data-a="uni" data-id="${se.id}" data-i="${i}" ${e.uni?'checked':''}> Unilatéral (par côté)</label></div>${lp?`<p class="mu xs" style="margin-top:6px">${lp}</p>`:''}
       ${e.sets.map((st,j)=>`<div class="set"><span class="n">Série ${j+1}</span>${setFields(se.id,i,j,e.mode,st,e.uni)}<button class="btn quiet icon sm" data-a="delset" data-id="${se.id}" data-i="${i}" data-j="${j}" aria-label="Supprimer la série ${j+1}">${ICON.x}</button></div>`).join('')}
       <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-a="addset" data-id="${se.id}" data-i="${i}">Ajouter une série</button><span class="mu sm" id="sm${se.id}_${i}">${exSum(e)}</span></div>
       <input data-ex="${se.id}|${i}|note" type="text" value="${esc(e.note)}" placeholder="Note / RPE" aria-label="Note de l’exercice" style="width:100%;margin-top:10px"></div>`}).join('')}</div>
@@ -1885,6 +1908,7 @@ ${vCardio()}
 function setFields(id,i,j,m,st,uni){const SD=uni?'<span class="unit">/ côté</span>':'';const k=id+'|'+i+'|'+j+'|',n=(f,ph,u)=>`<input type="text" data-num autocomplete="off" step="any" inputmode="decimal" min="0" data-st="${k}${f}" value="${st[f]??''}" placeholder="${ph}" aria-label="${ph}">${u?`<span class="unit">${u}</span>`:''}`;
   if(m=='charge')return n('w','Poids','kg')+'<span class="mu">×</span>'+n('r','Reps')+SD;
   if(m=='lest')return`<button class="btn sm ${st.pdc?'':'ghost'}" data-a="pdc" data-id="${id}" data-i="${i}" data-j="${j}" aria-pressed="${!!st.pdc}" title="Poids de corps seul">PDC</button>`+(st.pdc?'':n('l','Lest','kg'))+'<span class="mu">×</span>'+n('r','Reps')+SD;
+  if(m=='dist')return n('w','Charge','kg')+'<span class="mu">×</span>'+n('d','Distance','m')+SD;
   return n('t','Durée','s')+n('l','Lest','kg')+SD}
 
 /* ===== Agrégation (semaine / mois) ===== */
