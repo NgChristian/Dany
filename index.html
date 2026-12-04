@@ -468,7 +468,7 @@ const SPM={'Upper':'Muscu','Lower':'Muscu','Push':'Muscu','Pull':'Muscu','Volley
 const PEC=['RAS','Vigilance','Gêne'];
 /* Bibliothèque d’exercices : nom|équipement|mode (c = charge, l = PDC & lesté, t = temps), groupés par muscle */
 const MUS=['Pectoraux','Dos','Épaules','Bras','Avant-bras','Jambes','Abdos / Core','Hyrox / Fonctionnel'];
-const EQ={pdc:'PDC & lesté',bar:'Barre libre',hal:'Haltères',pou:'Poulie / câble',smi:'Smith Machine',ham:'Hammer Strength',tec:'Technogym',aut:'Hyrox / autre'};
+const EQ={dis:'Machine à disques',pdc:'PDC & lesté',bar:'Barre libre',hal:'Haltères',pou:'Poulie / câble',smi:'Smith Machine',ham:'Hammer Strength',tec:'Technogym',aut:'Hyrox / autre'};
 const MODEL={c:'charge',l:'lest',t:'temps',d:'dist'},MODEN={charge:'Charge',lest:'PDC & lesté',temps:'Temps',dist:'Charge × distance'};
 const EXO_SRC=`# Pectoraux
 Chest Press Hammer Strength (plat)|ham|c|Pectoraux|Triceps,Épaules
@@ -562,7 +562,8 @@ Squat barre|bar|c|Quadriceps|Fessiers
 Front squat|bar|c|Quadriceps|Fessiers
 Squat Smith Machine|smi|c|Quadriceps|Fessiers
 Goblet squat|hal|c|Quadriceps|Fessiers
-Hack Squat|ham|c|Quadriceps|Fessiers
+Hack Squat Technogym (poids libre jaune)|tec|c|Quadriceps|Fessiers||hack squat
+Hack Squat V-Squat noir (vertical poids libre)|ham|c|Quadriceps|Fessiers||hack squat v-squat vertical hammer
 Pendulum Squat|ham|c|Quadriceps|Fessiers
 Presse à cuisses 45° Hammer Strength|ham|c|Quadriceps|Fessiers
 Presse à cuisses 45° Technogym|tec|c|Quadriceps|Fessiers
@@ -576,7 +577,8 @@ Soulevé de terre roumain (haltères)|hal|c|Ischios|Fessiers
 Soulevé de terre classique|bar|c|Ischios|Fessiers,Dos,Avant-bras
 Hip Thrust barre|bar|c|Fessiers|Ischios||hip thrust
 Hip Thrust machine|ham|c|Fessiers|Ischios
-Leg Extension Technogym|tec|c|Quadriceps
+Leg Extension Technogym (poulie)|tec|c|Quadriceps
+Leg Extension (machine poids libre à disques)|dis|c|Quadriceps
 Leg Curl assis Technogym|tec|c|Ischios
 Leg Curl allongé Technogym|tec|c|Ischios
 Adducteurs machine|tec|c|Adducteurs
@@ -610,7 +612,7 @@ Sac de frappe (boxe)|aut|t|||x|boxe punching ball
 `;
 const EXO=(()=>{let m='';const out=[];EXO_SRC.trim().split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]=='#'){m=l.slice(1).trim();return}const a=l.split('|');out.push({n:a[0],m,e:a[1],mode:MODEL[a[2]],p:a[3]||'',s:a[4]?a[4].split(','):[],x:a[5]=='x'?1:0,kw:a[6]||''})});return out})();
 /* anciens noms → noms de la bibliothèque (garde l’historique de progression) */
-const EX_ALIAS={'Tractions lestées':'Tractions pronation','Chest Press Hammer':'Chest Press Hammer Strength (plat)','Dips PDC':'Dips','Dips lestés':'Dips','Développé incliné Smith':'Développé incliné Smith Machine','Triceps barre V':'Triceps barre V poulie','Curl incliné':'Curl incliné haltères','Dead Hang (s)':'Dead Hang','Squat':'Squat barre','Presse à cuisses':'Presse à cuisses 45° Hammer Strength','Soulevé de terre roumain (RDL)':'Soulevé de terre roumain (barre)','Leg Curl':'Leg Curl assis Technogym','Leg Extension':'Leg Extension Technogym','Mollets':'Mollets debout'};
+const EX_ALIAS={'Tractions lestées':'Tractions pronation','Chest Press Hammer':'Chest Press Hammer Strength (plat)','Dips PDC':'Dips','Dips lestés':'Dips','Développé incliné Smith':'Développé incliné Smith Machine','Triceps barre V':'Triceps barre V poulie','Curl incliné':'Curl incliné haltères','Dead Hang (s)':'Dead Hang','Squat':'Squat barre','Presse à cuisses':'Presse à cuisses 45° Hammer Strength','Soulevé de terre roumain (RDL)':'Soulevé de terre roumain (barre)','Leg Curl':'Leg Curl assis Technogym','Leg Extension':'Leg Extension Technogym (poulie)','Mollets':'Mollets debout'};
 const FOOD_ALIAS={'Sauce soja':'Sauce soja salée','Edamame':'Edamame (écossés)','Riz gluant cuit':'Riz gluant (cuit)'};
 /* cibles macros verrouillées */
 const MACRO_LOCK={sp:{k:2060,p:130,c:250,f:60},off:{k:1800,p:130,c:185,f:60}};
@@ -1440,7 +1442,9 @@ function migrate(){
     if(l.co){l.m.push({s:2,n:'Eau de coco',q:330,u:'ml'})}delete l.co; // devient une vraie entrée quantifiée
   });
   S.foods.forEach(f=>{f.caf=+f.caf||0;f.l=+f.l||0;f.pc=+f.pc||0;f.hy=f.l?1:0;f.pu=+f.pu||0;if(f.pu)f.ul=f.ul||'unité'});
-  S.sessions.forEach(z=>(z.ex||[]).forEach(e=>{if(EX_ALIAS[e.n])e.n=EX_ALIAS[e.n];migEx(e)}));
+  /* Hack Squat et Leg Extension séparés par machine : avant = machines habituelles, 4 déc. 2026 = machines à disques (Bastille) */
+  const SPLIT={'Hack Squat':['Hack Squat Technogym (poids libre jaune)','Hack Squat V-Squat noir (vertical poids libre)'],'Leg Extension Technogym':['Leg Extension Technogym (poulie)','Leg Extension (machine poids libre à disques)']};
+  S.sessions.forEach(z=>(z.ex||[]).forEach(e=>{if(EX_ALIAS[e.n])e.n=EX_ALIAS[e.n];if(SPLIT[e.n])e.n=SPLIT[e.n][z.date=='2026-12-04'?1:0];migEx(e)}));
   /* exercices perso : anciens noms hors bibliothèque + exercices de séances inconnus */
   S.xlib=S.xlib||[];S.xlib.forEach(x=>{if(x.m=='Hyrox / Cardio')x.m='Hyrox / Fonctionnel'});const known=n=>EXO.some(x=>x.n==n)||S.xlib.some(x=>x.n==n);
   (S.lib||[]).map(n=>EX_ALIAS[n]||n).forEach(n=>{if(!known(n))S.xlib.push({n,m:'Autre',e:'aut',mode:exMode(n)})});delete S.lib;
