@@ -1844,6 +1844,15 @@ function curSessMonth(){const ms=sessMonths();if(sessMonth&&ms.includes(sessMont
 const sessVisible=()=>{const m=curSessMonth();return[...S.sessions].filter(z=>z.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date))};
 const dLongY=d=>dLong(d)+' '+d.slice(0,4);
 const uniTxt=e=>e.uni?' (par côté)':'';
+/* Historique des charges : toutes les séances, exercice par exercice (groupes de la bibliothèque), en texte à coller */
+function loadHist(){const by=new Map();[...S.sessions].sort((a,b)=>a.date.localeCompare(b.date)).forEach(z=>z.ex.forEach(e=>{if(!e.sets.length)return;(by.get(e.n)||by.set(e.n,[]).get(e.n)).push({z,e})}));
+  if(!by.size)return'';const grp=n=>(exInfo(n)||{}).m||'Autre',ord=g=>{const i=MUS.indexOf(g);return i<0?99:i};
+  const names=[...by.keys()].sort((a,b)=>ord(grp(a))-ord(grp(b))||a.localeCompare(b,'fr')),dF=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
+  const L=[`Historique des charges · ${S.sessions.length} séance${S.sessions.length>1?'s':''} · copié le ${dF(TODAY)}`];let g0='';
+  names.forEach(n=>{const g=grp(n);if(g!=g0){L.push('','== '+g.toUpperCase()+' ==');g0=g}const A=by.get(n);
+    L.push('',`${n} (${A.length} séance${A.length>1?'s':''})`);
+    A.forEach(({z,e})=>L.push(`- ${dF(z.date)} · ${z.type} : ${fmtList(e)}${uniTxt(e)}${e.note?' · note : '+e.note:''}`))});
+  return L.join('\n')}
 const hmS=m=>m<60?Math.round(m)+' min':hm(m);
 function sessRecap(se){const L=[`${se.type} · ${dLongY(se.date)}`,`Pec droit : ${se.pec||'RAS'}`];se.ex.forEach(e=>{if(e.sets.length)L.push(`${e.n} : ${fmtList(e)}${uniTxt(e)}`)});if(se.note)L.push('Note : '+se.note);return L.join('\n')}
 function dayRecap(d){const l=lg(d),m=mac(d),T=S.tg,tg=tgDay(l),s=l.sl||{},sm=sleepMin(l),kO=+l.kO||0;
@@ -1888,7 +1897,7 @@ ${vCardio()}
 <div style="margin-top:16px">${musPanel()}</div>
 <section class="panel" style="margin-top:16px"><div class="panel-h"><h2>Nouvelle séance de muscu</h2></div><div class="row"><input type="date" id="sd" value="${cur}" aria-label="Date de la séance"><select id="st" aria-label="Type de séance">${TT.filter(t=>!CX_TYPES.includes(t)).map(t=>`<option>${t}</option>`).join('')}</select><button class="btn" data-a="newsess">Créer la séance</button><button class="btn ghost" data-a="resume" title="Copie la dernière séance du type choisi">${ICON.dup}Reprendre la dernière séance</button></div></section>
 <section class="section" style="margin-top:20px">
-  <div class="panel-h"><h2>Séances de muscu</h2>${ss.length>1?`<button class="btn ghost sm" data-a="sessall" data-v="${ss.every(z=>isOpenS(z.id,ss))?'close':'open'}">${ss.every(z=>isOpenS(z.id,ss))?'Tout replier':'Tout déplier'}</button>`:''}</div>
+  <div class="panel-h"><h2>Séances de muscu</h2><button class="btn ghost sm" data-a="loadhist" title="Copie toutes tes séances, exercice par exercice">${ICON.copy}Copier l’historique des charges</button>${ss.length>1?`<button class="btn ghost sm" data-a="sessall" data-v="${ss.every(z=>isOpenS(z.id,ss))?'close':'open'}">${ss.every(z=>isOpenS(z.id,ss))?'Tout replier':'Tout déplier'}</button>`:''}</div>
   <div class="fchips" role="group" aria-label="Mois" style="margin-bottom:14px">${sessMonths().map(m=>{const n=S.sessions.filter(z=>z.date.startsWith(m)).length;return`<button class="${m==smo?'on':''}" data-a="smon" data-v="${m}" ${m==smo?'aria-current="true"':''}>${monthLabel(m)} · ${n}</button>`}).join('')}</div>
   ${ss.length?ss.map(se=>!isOpenS(se.id,ss)?`<div class="panel sess-closed"><button type="button" class="sess-row" data-a="sesst" data-id="${se.id}" aria-expanded="false" aria-label="Déplier la séance ${esc(se.type)} du ${dLong(se.date)}"><span class="chev">${ICON.chev}</span><span class="sess-sum"><b>${DJ[pd(se.date).getDay()]} ${dMed(se.date)}</b> · ${esc(se.type)} · ${se.ex.length} exo${se.ex.length>1?'s':''}</span><span class="pill ${se.pec=='Gêne'?'red':se.pec=='Vigilance'?'gold':'ok'}">Pec ${esc(se.pec||'RAS')}</span></button></div>`:`<div class="panel" style="margin-bottom:12px">
     <div class="panel-h" style="margin-bottom:10px"><button type="button" class="btn quiet icon sm chev open" data-a="sesst" data-id="${se.id}" aria-expanded="true" aria-label="Replier la séance">${ICON.chev}</button><h2 class="sess-title" data-a="sesst" data-id="${se.id}">${esc(se.type)} · ${dLong(se.date)}</h2></div>
@@ -2394,7 +2403,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(!
 
 
 
-Object.assign(ACT,CX_ACT,{ptrk(q){progTrack=q.v},tonw(q){tonW=add(tonW||wkStart(TODAY),7*+q.n)},tonm(q){tonMode=q.v},
+Object.assign(ACT,CX_ACT,{loadhist(){const t=loadHist();if(!t){toast('Aucune séance de muscu pour l’instant.');return'x'}copyText(t,'Historique des charges copié');return'x'},ptrk(q){progTrack=q.v},tonw(q){tonW=add(tonW||wkStart(TODAY),7*+q.n)},tonm(q){tonMode=q.v},
   fold(q){FOLD.has(q.k)?FOLD.delete(q.k):FOLD.add(q.k);try{localStorage.setItem(FOLD_KEY,JSON.stringify([...FOLD]))}catch(e){}}});
 
 /* ===== Import d’un planning (format du bloc PLANNING) ===== */
