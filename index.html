@@ -511,6 +511,7 @@ Low Row Technogym|tec|c|Dos|Biceps,Avant-bras||low row
 Lat Machine Technogym|tec|c|Dos|Biceps,Avant-bras
 Rowing barre|bar|c|Dos|Biceps,Avant-bras
 Rowing haltère unilatéral|hal|c|Dos|Biceps,Avant-bras
+Rowing machine buste appuyé (chest-supported)|aut|c|Dos|Biceps,Avant-bras||chest supported row poitrine appuyée
 Rack Pull|bar|c|Dos|Fessiers,Ischios,Avant-bras
 Hyperextensions lombaires|pdc|l|Dos|Fessiers
 # Épaules
@@ -1127,6 +1128,7 @@ Sauce bolognaise|100|6|6|6
 Pesto|480|5|5|48||||15
 Vinaigrette|430|0.5|5|45||||15
 Vinaigre balsamique|90|0.5|17|0||0|l|15
+Vinaigre de cidre|21|0|0.9|0||0|l|15||CIQUAL|pret|vinaigre de vin, vinaigre blanc|Calories surtout dues à l’acide acétique
 Bouillon (préparé)|5|0.5|0.5|0.2||0|lh
 Cannelle|260|4|55|1.2
 Curcuma|310|10|45|3
@@ -1425,7 +1427,13 @@ const PLANNING={
    au même format ; il remplace les créneaux importés des semaines qu’il couvre (lundi → dimanche). */
 function planRange(P){const ds=[...P.tasks.map(x=>x.date),...Object.keys(P.days||{}),...Object.values(P.excl||{}).flat()].filter(Boolean).sort();return[wkStart(ds[0]),add(wkStart(ds[ds.length-1]),6)]}
 function applyPlanning(P){
-  if(!P)return;const[d0,d1]=planRange(P),inR=x=>x.date>=d0&&x.date<=d1;
+  if(!P)return;
+  /* repas : ajoutés une seule fois (une ligne identique déjà présente n’est pas recopiée) */
+  (P.meals||[]).forEach(m=>{const l=lg(m.date);if(!l.m.some(i=>i.s==m.s&&i.n==m.n&&+i.q==m.q&&i.u==m.u))l.m.push({s:m.s,n:m.n,q:m.q,u:m.u})});
+  /* séances : créées vides, une seule par date et type ; elles ne comptent qu’une fois des séries remplies */
+  (P.sessions||[]).forEach(x=>{if(S.sessions.some(z=>z.date==x.date&&z.type==x.type))return;S.sessions.push({id:uid(),date:x.date,type:x.type,sp:SPM[x.type]||'Muscu',pec:'RAS',note:x.note,ex:x.ex})});
+  if(!P.tasks.length&&!Object.keys(P.excl||{}).length&&!Object.keys(P.days||{}).length){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}return}
+  const[d0,d1]=planRange(P),inR=x=>x.date>=d0&&x.date<=d1;
   const same=(a,b)=>a.t==b.t&&a.date==b.date&&a.s==b.s;
   const old=S.tasks.filter(x=>x.plan&&inR(x));S.tasks=S.tasks.filter(x=>!(x.plan&&inR(x)));
   P.tasks.forEach(n=>{if(S.tasks.some(x=>same(x,n)))return;const o=old.find(x=>same(x,n));
@@ -1673,6 +1681,8 @@ function openPicker(sid){D={sid};pk.q='';dlg.classList.add('wide');
   <div class="pklist" id="pkres"></div>
   <div class="dlg-actions"><button class="btn" data-a="cdlg">Terminé</button></div>`;dlg.showModal();pkRender();if(matchMedia('(min-width:761px)').matches)$('#pkq').focus()}
 dlg.addEventListener('close',()=>dlg.classList.remove('wide'));
+const setDone=s=>+s.r>0||+s.t>0||+s.d>0;
+const exDone=e=>e.sets.some(setDone);
 function blankSet(m){return m=='dist'?{w:0,d:0}:m=='temps'?{t:0,l:0}:m=='lest'?{l:0,pdc:true,r:0}:{w:0,r:0}}
 function SX(n,mode,sets,note){return{n,mode,sets,note:note||''}}
 function migEx(e){if(e.sets)return;e.mode=exMode(e.n);e.sets=[];let lw=0;const num=v=>+String(v).replace(',','.').replace('+','');
@@ -1745,7 +1755,7 @@ function bestSet(e){if(!e.sets.length)return'';if(e.mode=='temps')return'';if(e.
 /* Tonnage d’une semaine, exercice par exercice (exercices en durée à part) */
 function tonWeek(a){const b=add(a,6),m=new Map(),tm=[];S.sessions.filter(z=>z.date>=a&&z.date<=b).sort((x,y)=>x.date.localeCompare(y.date)).forEach(z=>z.ex.forEach(e=>{
     if(!e.sets.length)return;if(e.mode=='temps'||e.mode=='dist'){tm.push(e.n);return}const U=e.uni?2:1,o=m.get(e.n)||{n:e.n,t:0,r:0,s:0};
-    e.sets.forEach(s=>{const r=U*(+s.r||0);o.r+=r;o.s++;o.t+=e.mode=='charge'?U*(+s.w||0)*(+s.r||0):U*((bwAt(z.date)||0)+(s.pdc?0:+s.l||0))*(+s.r||0)});m.set(e.n,o)}));
+    e.sets.forEach(s=>{const r=U*(+s.r||0);o.r+=r;if(r)o.s++;o.t+=e.mode=='charge'?U*(+s.w||0)*(+s.r||0):U*((bwAt(z.date)||0)+(s.pdc?0:+s.l||0))*(+s.r||0)});m.set(e.n,o)}));
   const rows=[...m.values()],T={t:sum(rows.map(o=>o.t)),r:sum(rows.map(o=>o.r)),s:sum(rows.map(o=>o.s))};return{rows,T,tm:[...new Set(tm)]}}
 /* ===== Comparaisons justes =====
    Force estimée (formule d’Epley) : charge × (1 + reps / 30), sur la meilleure série ; pour les exercices au poids du corps, charge = poids du corps + lest. */
@@ -1789,7 +1799,7 @@ function exMuscles(n){const x=exInfo(n),g=x&&x.m,t=n.toLowerCase(),M={};const ad
   else if(g=='Dos'){add('Dos',1);if(/traction|tirage|row|pulldown|lat /.test(t)&&!/shrug|face pull|pull-over/.test(t))add('Biceps',.5)}
   else add(g,1);
   return M}
-function musWeek(a){const b=add(a,6),R={},un=new Set();S.sessions.filter(z=>z.date>=a&&z.date<=b).forEach(z=>z.ex.forEach(e=>{if(!e.sets.length)return;const M=exMuscles(e.n);if(!M){un.add(e.n);return}Object.entries(M).forEach(([m,v])=>R[m]=(R[m]||0)+v*e.sets.length)}));return{R,un:[...un]}}
+function musWeek(a){const b=add(a,6),R={},un=new Set();S.sessions.filter(z=>z.date>=a&&z.date<=b).forEach(z=>z.ex.forEach(e=>{if(!exDone(e))return;const M=exMuscles(e.n);if(!M){un.add(e.n);return}Object.entries(M).forEach(([m,v])=>R[m]=(R[m]||0)+v*e.sets.filter(setDone).length)}));return{R,un:[...un]}}
 function musPanel(){const cw=wkStart(TODAY);if(!tonW||tonW>cw)tonW=cw;const isCur=tonW==cw,{R,un}=musWeek(tonW),tot=sum(Object.values(R));
   const st=(v,tg)=>!tg?['','']:v>16?['red','au-dessus']:v>=10?['ok','dans la cible']:[isCur?'':'gold',isCur?'à compléter':'en dessous'];
   if(folded('mus')){const inT=MUSC.filter(([m,tg])=>tg&&(R[m]||0)>=10&&(R[m]||0)<=16).length,nT=MUSC.filter(([,tg])=>tg).length;
@@ -1802,7 +1812,7 @@ function musPanel(){const cw=wkStart(TODAY);if(!tonW||tonW>cw)tonW=cw;const isCu
   :`<div class="empty">Aucune série de muscu cette semaine${isCur?' pour l’instant':''}.</div>`}</section>`}
 
 /* Tonnage d’une séance (mêmes règles) */
-function tonSess(z){let t=0,r=0,n=0;z.ex.forEach(e=>{if(e.mode=='temps'||e.mode=='dist')return;const U=e.uni?2:1;e.sets.forEach(s=>{const q=U*(+s.r||0);r+=q;n++;t+=e.mode=='charge'?U*(+s.w||0)*(+s.r||0):U*((bwAt(z.date)||0)+(s.pdc?0:+s.l||0))*(+s.r||0)})});return{t,r,s:n}}
+function tonSess(z){let t=0,r=0,n=0;z.ex.forEach(e=>{if(e.mode=='temps'||e.mode=='dist')return;const U=e.uni?2:1;e.sets.forEach(s=>{const q=U*(+s.r||0);r+=q;if(q)n++;t+=e.mode=='charge'?U*(+s.w||0)*(+s.r||0):U*((bwAt(z.date)||0)+(s.pdc?0:+s.l||0))*(+s.r||0)})});return{t,r,s:n}}
 /* séance précédente du même type (Upper avec Upper…) */
 const prevSame=z=>[...S.sessions].filter(x=>x.type==z.type&&(x.date<z.date||(x.date==z.date&&String(x.id)<String(z.id)))).sort((a,b)=>b.date.localeCompare(a.date)||String(b.id).localeCompare(String(a.id))).find(x=>tonSess(x).r);
 /* même exercice, semaine d’avant */
@@ -1850,7 +1860,7 @@ const sessVisible=()=>{const m=curSessMonth();return[...S.sessions].filter(z=>z.
 const dLongY=d=>dLong(d)+' '+d.slice(0,4);
 const uniTxt=e=>e.uni?' (par côté)':'';
 /* Historique des charges : toutes les séances, exercice par exercice (groupes de la bibliothèque), en texte à coller */
-function loadHist(){const by=new Map();[...S.sessions].sort((a,b)=>a.date.localeCompare(b.date)).forEach(z=>z.ex.forEach(e=>{if(!e.sets.length)return;(by.get(e.n)||by.set(e.n,[]).get(e.n)).push({z,e})}));
+function loadHist(){const by=new Map();[...S.sessions].sort((a,b)=>a.date.localeCompare(b.date)).forEach(z=>z.ex.forEach(e=>{if(!exDone(e))return;(by.get(e.n)||by.set(e.n,[]).get(e.n)).push({z,e:{...e,sets:e.sets.filter(setDone)}})}));
   if(!by.size)return'';const grp=n=>(exInfo(n)||{}).m||'Autre',ord=g=>{const i=MUS.indexOf(g);return i<0?99:i};
   const names=[...by.keys()].sort((a,b)=>ord(grp(a))-ord(grp(b))||a.localeCompare(b,'fr')),dF=d=>d.slice(8)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
   const L=[`Historique des charges · ${S.sessions.length} séance${S.sessions.length>1?'s':''} · copié le ${dF(TODAY)}`];let g0='';
@@ -1859,7 +1869,7 @@ function loadHist(){const by=new Map();[...S.sessions].sort((a,b)=>a.date.locale
     A.forEach(({z,e})=>L.push(`- ${dF(z.date)} · ${z.type} : ${fmtList(e)}${uniTxt(e)}${e.note?' · note : '+e.note:''}`))});
   return L.join('\n')}
 const hmS=m=>m<60?Math.round(m)+' min':hm(m);
-function sessRecap(se){const L=[`${se.type} · ${dLongY(se.date)}`,`Pec droit : ${se.pec||'RAS'}`];se.ex.forEach(e=>{if(e.sets.length)L.push(`${e.n} : ${fmtList(e)}${uniTxt(e)}`)});if(se.note)L.push('Note : '+se.note);return L.join('\n')}
+function sessRecap(se){const L=[`${se.type} · ${dLongY(se.date)}`,`Pec droit : ${se.pec||'RAS'}`];se.ex.forEach(e=>{if(exDone(e))L.push(`${e.n} : ${fmtList(e)}${uniTxt(e)}`)});if(se.note)L.push('Note : '+se.note);return L.join('\n')}
 function dayRecap(d){const l=lg(d),m=mac(d),T=S.tg,tg=tgDay(l),s=l.sl||{},sm=sleepMin(l),kO=+l.kO||0;
   const ph=[['deep','profond'],['rem','paradoxal'],['core','essentiel'],['awake','éveil']].map(([k,n])=>{const z=s[k]||{},v=(+z.h||0)*60+(+z.m||0);return v?n+' '+hmS(v):''}).filter(Boolean);
   const L=[`Bilan du ${dLongY(d)} · ${l.tr?'jour training':'repos sport'}`,
@@ -1871,7 +1881,7 @@ function dayRecap(d){const l=lg(d),m=mac(d),T=S.tg,tg=tgDay(l),s=l.sl||{},sm=sle
     `Caféine : ${nf(m.caf)} mg`,
     `Lecture : ${nf(l.pg)} / ${T.pg} pages`+(l.bk?` (${l.bk})`:'')];
   const ss=S.sessions.filter(z=>z.date==d);
-  if(!ss.length)L.push('Séance : aucune');else ss.forEach(z=>{L.push(`Séance : ${z.type} · pec ${z.pec||'RAS'}`);z.ex.forEach(e=>{if(e.sets.length)L.push(`  - ${e.n} : ${fmtList(e)}${uniTxt(e)}`)})});
+  if(!ss.length)L.push('Séance : aucune');else ss.forEach(z=>{L.push(`Séance : ${z.type} · pec ${z.pec||'RAS'}`);z.ex.forEach(e=>{if(exDone(e))L.push(`  - ${e.n} : ${fmtList(e)}${uniTxt(e)}`)})});
   const cs=S.cardio.filter(z=>z.date==d);if(!cs.length)L.push('Cardio : aucune');else cs.forEach(z=>L.push('Cardio : '+cxRecap(z)));
   return L.join('\n')}
 async function copyText(t,ok){try{await navigator.clipboard.writeText(t);toast(ok);return}catch(e){}
@@ -1886,7 +1896,7 @@ const sessSorted=()=>[...S.sessions].sort((a,b)=>b.date.localeCompare(a.date));
 function vTrain(){
   const asc=[...S.sessions].sort((a,b)=>a.date.localeCompare(b.date)),names=[...new Set(S.sessions.flatMap(z=>z.ex.map(e=>e.n)))];
   if(!names.includes(chEx))chEx=names[0]||'';
-  const occs=asc.map(z=>({z,e:z.ex.find(e=>e.n==chEx)})).filter(a=>a.e),cm=occs.length?occs[occs.length-1].e.mode:'charge';
+  const occs=asc.map(z=>({z,e:z.ex.find(e=>e.n==chEx&&exDone(e))})).filter(a=>a.e),cm=occs.length?occs[occs.length-1].e.mode:'charge';
   const LB={charge:['Charge max (kg)','Volume (kg × reps)',' kg',' kg'],lest:['Lest max (kg, 0 = PDC)','Total de reps',' kg',' reps'],temps:['Meilleure durée (s)','Durée totale (s)',' s',' s']}[cm];
   const p=occs.map(a=>({x:dS(a.z.date),...statEx(a.e)})),bw=Object.keys(S.bw).sort().map(d=>({x:dS(d),y:S.bw[d]}));
   const w0=wkStart(TODAY),weeks=[...Array(8)].map((_,i)=>add(w0,-7*(7-i))),wv=weeks.map(w=>({x:dS(w),...gymStats(w,add(w,6))}));
@@ -2159,7 +2169,7 @@ function cxRecap(z,ind=''){const L=[cxLine(z)],sp=cxSpec(z);if(sp.length)L.push(
 const sessDisc=z=>z.sp||SPM[z.type]||'Muscu';
 function linkSlot(z,disc){unlinkSlot(z);const x=occ(z.date).find(t=>t.cat=='sport'&&(t.sp||'Muscu')==disc&&!t.done[z.date]);if(x){x.done[z.date]=true;z.ck={id:x.id,d:z.date}}}
 function unlinkSlot(z){if(!z.ck)return;const x=S.tasks.find(t=>t.id==z.ck.id);if(x&&x.done)delete x.done[z.ck.d];delete z.ck}
-const daySess=d=>[...S.sessions.filter(z=>z.date==d).map(sessDisc),...S.cardio.filter(z=>z.date==d).map(z=>cxDef(z.x).d)];
+const daySess=d=>[...S.sessions.filter(z=>z.date==d&&z.ex.some(exDone)).map(sessDisc),...S.cardio.filter(z=>z.date==d).map(z=>cxDef(z.x).d)];
 const minTxt=m=>m<60?Math.round(m)+' min':hm(m);
 function cxStats(a,b){const r={n:0,min:0,kcal:0,fw:0,fd:0,fl:[]};S.cardio.filter(z=>z.date>=a&&z.date<=b).forEach(z=>{r.n++;const du=+z.dur||0;r.min+=du;r.kcal+=+z.kcal||0;if(+z.fcm){r.fl.push(+z.fcm);if(du){r.fw+=z.fcm*du;r.fd+=du}}});r.fc=r.fd?Math.round(r.fw/r.fd):r.fl.length?Math.round(avg(r.fl)):0;return r}
 let cxOpen=null,cxMonth=null;
@@ -2223,7 +2233,7 @@ function weekRecap(w0){const w1=add(w0,6),A=agg(w0,w1),T=S.tg,C=cxStats(w0,w1),s
     `Habitudes cochées : ${A.hbD} / ${A.hbT}`];
   if(A.bw)L.push(`Poids : ${nf(A.bw.b,1)} kg`+(A.bw.n>1?` (${A.bw.b-A.bw.a>=0?'+':''}${nf(A.bw.b-A.bw.a,1)} kg)`:''));
   const ms=S.sessions.filter(z=>z.date>=w0&&z.date<=w1).sort((a,b)=>a.date.localeCompare(b.date)),cs=S.cardio.filter(z=>z.date>=w0&&z.date<=w1).sort((a,b)=>a.date.localeCompare(b.date));
-  L.push('','Séances de muscu :');if(!ms.length)L.push('  aucune');ms.forEach(z=>{L.push(`- ${DN[pd(z.date).getDay()]} ${dMed(z.date)} · ${z.type} · pec ${z.pec||'RAS'}`);z.ex.forEach(e=>{if(e.sets.length)L.push(`    ${e.n} : ${fmtList(e)}${uniTxt(e)}`)});if(z.note)L.push('    Note : '+z.note)});
+  L.push('','Séances de muscu :');if(!ms.length)L.push('  aucune');ms.forEach(z=>{L.push(`- ${DN[pd(z.date).getDay()]} ${dMed(z.date)} · ${z.type} · pec ${z.pec||'RAS'}`);z.ex.forEach(e=>{if(exDone(e))L.push(`    ${e.n} : ${fmtList(e)}${uniTxt(e)}`)});if(z.note)L.push('    Note : '+z.note)});
   L.push('','Séances cardio :');if(!cs.length)L.push('  aucune');cs.forEach(z=>L.push(`- ${DN[pd(z.date).getDay()]} ${dMed(z.date)} · `+cxRecap(z,'  ')));
   return L.join('\n')}
 
@@ -2470,8 +2480,23 @@ function parsePlan(txt){
     if(!recT.has(t)){warn.push('Créneau habituel introuvable, ignoré : « '+t+' ».');return}excl[t]=ds});
   const days={};Object.entries(Y).forEach(([d,v])=>{if(!okD(d)){err.push('Jour « '+d+' » : date invalide.');return}if(!v||typeof v!='object'){err.push('Jour '+d+' : format invalide.');return}
     const z={};if(v.title!=null)z.title=String(v.title);if(v.tr!=null)z.tr=+v.tr?1:0;days[d]=z});
-  if(!err.length&&!tasks.length&&!Object.keys(excl).length&&!Object.keys(days).length)err.push('Le planning est vide.');
-  return err.length?{err}:{P:{v:'import-'+Date.now(),tasks,excl,days},warn}}
+  /* repas pré-enregistrés : {date, slot (nom du repas), n (nom exact de l’aliment), q, u} */
+  const meals=[];(o.meals||[]).forEach((x,i)=>{const N=`Repas ${i+1}${x&&x.n?' « '+x.n+' »':''}`,f=x&&food(x.n);
+    if(!x||!okD(x.date)){err.push(N+' : date invalide.');return}
+    const si=typeof x.slot=='number'?x.slot:SLOTS.findIndex(l=>norm(l).startsWith(norm(String(x.slot||'')).split(' ')[0]));
+    if(si<0||si>=SLOTS.length){err.push(N+' : repas inconnu « '+x.slot+' » (attendu : '+SLOTS.join(', ')+').');return}
+    if(!f){err.push(N+' : aliment introuvable dans la base (nom exact attendu).');return}
+    const u=x.u||defUnit(f);if(!units(f).includes(u)){err.push(N+' : unité « '+u+' » impossible pour cet aliment ('+units(f).join(', ')+').');return}
+    if(!(+x.q>0)){err.push(N+' : quantité invalide.');return}
+    meals.push({date:x.date,s:si,n:f.n,q:+x.q,u})});
+  /* séances prêtes à remplir : {date, type, note, ex:[{n, sets, note}]} */
+  const sessions=[];(o.sessions||[]).forEach((x,i)=>{const N=`Séance ${i+1}`;
+    if(!x||!okD(x.date)){err.push(N+' : date invalide.');return}if(!TT.includes(x.type)){err.push(N+' : type inconnu « '+x.type+' ».');return}
+    if(!Array.isArray(x.ex)||!x.ex.length){err.push(N+' : liste d’exercices vide.');return}
+    const ex=x.ex.map(e=>{const m=exMode(e.n);if(!exInfo(e.n))warn.push(N+' : « '+e.n+' » n’est pas dans la bibliothèque, il sera créé tel quel.');return{n:e.n,mode:m,sets:Array.from({length:Math.min(10,Math.max(1,+e.sets||3))},()=>blankSet(m)),note:e.note||''}});
+    sessions.push({date:x.date,type:x.type,note:x.note||'',ex})});
+  if(!err.length&&!tasks.length&&!Object.keys(excl).length&&!Object.keys(days).length&&!meals.length&&!sessions.length)err.push('Le planning est vide.');
+  return err.length?{err}:{P:{v:'import-'+Date.now(),tasks,excl,days,meals,sessions},warn}}
 let planDraft=null;
 function planDlg(){planDraft=null;const[w0,w1]=planWeek();
   dlg.innerHTML=`<div class="dlg-top"><h2>Importer un planning</h2><button class="btn quiet icon sm" data-a="cdlg" aria-label="Fermer">${ICON.x}</button></div>
@@ -2486,9 +2511,10 @@ Object.assign(ACT,{
   plancp(){copyText(planPrompt(),'Instructions copiées : colle-les dans Claude');return'x'},
   planchk(){const r=parsePlan($('#pl').value),out=$('#pl-out');planDraft=null;$('#pl-ok').hidden=true;
     if(r.err){out.innerHTML=`<p style="color:var(--red);font-weight:600">À corriger avant d’importer :</p><ul style="margin:6px 0 0 18px;color:var(--red)">${r.err.slice(0,8).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`;return'x'}
-    const P=r.P,[d0,d1]=planRange(P),by={};P.tasks.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
-    const nEx=Object.values(P.excl).reduce((a,d)=>a+d.length,0),nOld=S.tasks.filter(x=>x.plan&&x.date>=d0&&x.date<=d1).length;
-    out.innerHTML=`<p><b>Du ${dMed(d0)} au ${dMed(d1)}</b> · ${P.tasks.length} créneau${P.tasks.length>1?'x':''} · ${Object.keys(P.days).length} jour${Object.keys(P.days).length>1?'s':''} renseigné${Object.keys(P.days).length>1?'s':''}${nEx?` · ${nEx} créneau${nEx>1?'x':''} habituel${nEx>1?'s':''} masqué${nEx>1?'s':''}`:''}</p>
+    const P=r.P,onlyMS=!P.tasks.length&&!Object.keys(P.excl).length&&!Object.keys(P.days).length,[d0,d1]=onlyMS?[(P.meals[0]||P.sessions[0]).date,(P.meals[0]||P.sessions[0]).date]:planRange(P),by={};P.tasks.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
+    const nEx=Object.values(P.excl).reduce((a,d)=>a+d.length,0),nOld=onlyMS?0:S.tasks.filter(x=>x.plan&&x.date>=d0&&x.date<=d1).length;
+    const mk=P.meals.reduce((a,m)=>a+itemMac(m).k,0),ms=P.meals.length?`<p style="margin-top:6px"><b>${P.meals.length} aliment${P.meals.length>1?'s':''} à pré-enregistrer</b> (${nf(Math.round(mk))} kcal) :</p><ul style="margin:4px 0 0 18px" class="mu">${P.meals.map(m=>`<li>${dS(m.date)} · ${SLOTS[m.s]} : ${esc(m.n)} · ${nf(m.q,1)} ${esc(uLabel(m.u,food(m.n)))}</li>`).join('')}</ul>`:'',sx=P.sessions.map(x=>`<p style="margin-top:6px"><b>Séance ${esc(x.type)} du ${dS(x.date)} à remplir</b> : ${x.ex.map(e=>esc(e.n)+' ('+e.sets.length+')').join(' · ')}${S.sessions.some(z=>z.date==x.date&&z.type==x.type)?' <span class="mu">— déjà créée, ignorée</span>':''}</p>`).join('');
+    out.innerHTML=`<p><b>Du ${dMed(d0)} au ${dMed(d1)}</b> · ${P.tasks.length} créneau${P.tasks.length>1?'x':''} · ${Object.keys(P.days).length} jour${Object.keys(P.days).length>1?'s':''} renseigné${Object.keys(P.days).length>1?'s':''}${nEx?` · ${nEx} créneau${nEx>1?'x':''} habituel${nEx>1?'s':''} masqué${nEx>1?'s':''}`:''}</p>${ms}${sx}
 <ul style="margin:6px 0 0 18px" class="mu">${Object.keys(by).sort().map(d=>`<li>${DN[pd(d).getDay()]} ${dMed(d)} : ${by[d].sort((a,b)=>a.s.localeCompare(b.s)).map(x=>esc(x.t)+' '+x.s).join(' · ')}</li>`).join('')}</ul>
 ${nOld?`<p class="mu" style="margin-top:6px">Remplace ${nOld} créneau${nOld>1?'x':''} importé${nOld>1?'s':''} précédemment sur cette période. Tes saisies ne sont pas touchées.</p>`:''}
 ${r.warn.length?`<ul style="margin:6px 0 0 18px;color:var(--gold-ink,var(--mute))">${r.warn.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:''}`;
